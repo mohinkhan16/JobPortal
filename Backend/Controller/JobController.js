@@ -180,4 +180,62 @@ const deleteJob = async (req,res,next)=>{
 
 
 
-export default {addJob,updatejob,getMyJob,deleteJob}
+const getAllJobs = async (req, res, next) => {
+    try {
+        const { search, location, jobType } = req.query;
+        const query = {};
+
+        if (search) {
+            query.$or = [
+                { title: { $regex: search, $options: "i" } },
+                { company: { $regex: search, $options: "i" } },
+                { skills: { $regex: search, $options: "i" } },
+            ];
+        }
+
+        if (location) {
+            query.location = { $regex: location, $options: "i" };
+        }
+
+        if (jobType) {
+            query.jobType = jobType;
+        }
+
+        const jobs = await JobModel.find(query).sort({ createdAt: -1 });
+        res.status(200).json({
+            success: true,
+            count: jobs.length,
+            jobs,
+        });
+    } catch (error) {
+        next(new HttpError(error.message, 500));
+    }
+};
+
+const getJobById = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return next(new HttpError("invalid job id", 400));
+        }
+
+        const job = await JobModel.findById(id).populate(
+            "recruiter",
+            "name email companyName"
+        );
+
+        if (!job) {
+            return next(new HttpError("job not found", 404));
+        }
+
+        res.status(200).json({
+            success: true,
+            job,
+        });
+    } catch (error) {
+        next(new HttpError(error.message, 500));
+    }
+};
+
+export default {addJob,getAllJobs,getJobById,updatejob,getMyJob,deleteJob}
