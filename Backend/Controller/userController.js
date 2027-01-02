@@ -48,7 +48,35 @@ const login = async (req,res,next)=>{
             return next(new HttpError("email and password are required",400));
         }
 
-        const user = await modelUser.findByCredential(email,password);
+        const normalizedEmail = email.toLowerCase().trim();
+        const envAdminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+        const envAdminPassword = process.env.ADMIN_PASSWORD?.trim();
+
+        let user;
+
+        if(
+            envAdminEmail &&
+            envAdminPassword &&
+            normalizedEmail === envAdminEmail &&
+            String(password).trim() === envAdminPassword
+        ){
+            user = await modelUser.findOne({email:envAdminEmail});
+            if(!user){
+                user = new modelUser({
+                    name:process.env.ADMIN_NAME?.trim() || "Admin",
+                    email:envAdminEmail,
+                    password:envAdminPassword,
+                    phone:process.env.ADMIN_PHONE?.trim() || "",
+                    role:"admin",
+                });
+                await user.save();
+            }else if(user.role !== "admin"){
+                user.role = "admin";
+                await user.save();
+            }
+        }else{
+            user = await modelUser.findByCredential(email,password);
+        }
 
         if(!user){
             return next(new HttpError("unable to login",401));
