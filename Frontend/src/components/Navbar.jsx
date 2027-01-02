@@ -80,6 +80,9 @@ function Navbar() {
                     <Nav.Link as={Link} to="/admin/users">
                       Users
                     </Nav.Link>
+                    <Nav.Link as={Link} to="/admin/jobs">
+                      Jobs
+                    </Nav.Link>
                     <Nav.Link as={Link} to="/admin/applications">
                       Applications
                     </Nav.Link>

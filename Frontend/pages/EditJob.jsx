@@ -49,7 +49,13 @@ function EditJob() {
     setSaving(true);
     try {
       await updateJob(id, form);
-      navigate("/recruiter/jobs");
+      let user = null;
+      try {
+        user = JSON.parse(localStorage.getItem("user") || "null");
+      } catch {
+        user = null;
+      }
+      navigate(user?.role === "admin" ? "/admin/jobs" : "/recruiter/jobs");
     } catch (error) {
       setErr(error.response?.data?.message || "Update failed");
     } finally {

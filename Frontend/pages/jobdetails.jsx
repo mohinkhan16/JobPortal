@@ -94,6 +94,15 @@ function JobDetails() {
               {applying ? "Submitting..." : "Apply Now"}
             </Button>
           </Form>
+        ) : user?.role === "admin" ? (
+          <div className="d-flex flex-wrap gap-2">
+            <Button as={Link} to={`/admin/edit-job/${job._id}`} variant="warning" size="sm">
+              Edit Job
+            </Button>
+            <Button as={Link} to={`/admin/job/${job._id}/applications`} variant="outline-primary" size="sm">
+              View Applicants
+            </Button>
+          </div>
         ) : !user ? (
           <Button as={Link} to="/login" variant="outline-primary" size="sm">
             Login as Candidate to Apply

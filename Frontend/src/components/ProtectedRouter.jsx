@@ -1,6 +1,6 @@
 import { Navigate } from "react-router-dom";
 
-function ProtectedRoute({ children, Role }) {
+function ProtectedRoute({ children, Role, roles }) {
   const token = localStorage.getItem("token");
 
   let user;
@@ -13,7 +13,9 @@ function ProtectedRoute({ children, Role }) {
   if (!token || !user) {
     return <Navigate to="/login" replace />;
   }
-  if (Role && user.role !== Role) {
+
+  const allowedRoles = roles || (Role ? [Role] : null);
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
     return <Navigate to="/unauthorized" replace />;
   }
   return children;

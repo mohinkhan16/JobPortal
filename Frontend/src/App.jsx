@@ -16,6 +16,7 @@ import EditJob from "../pages/EditJob";
 import JobApplications from "../pages/jobApplication";
 import AdminUsers from "../pages/AdminUsers";
 import AdminApplications from "../pages/adminApplication";
+import AdminJobs from "../pages/AdminJobs";
 import CandidateDashboard from "../pages/CandidateDashboard";
 import RecruiterDashboard from "../pages/RecruiterDashboard";
 import AdminDashboard from "../pages/AdminDashboard";
@@ -42,11 +43,14 @@ const App = () => {
           <Route path="/recruiter/dashboard" element={<ProtectedRoute Role="recruiter"><RecruiterDashboard /></ProtectedRoute>} />
           <Route path="/recruiter/add-job" element={<ProtectedRoute Role="recruiter"><AddJob /></ProtectedRoute>} />
           <Route path="/recruiter/jobs" element={<ProtectedRoute Role="recruiter"><MyJobs /></ProtectedRoute>} />
-          <Route path="/recruiter/edit-job/:id" element={<ProtectedRoute Role="recruiter"><EditJob /></ProtectedRoute>} />
-          <Route path="/recruiter/job/:jobId/applications" element={<ProtectedRoute Role="recruiter"><JobApplications /></ProtectedRoute>} />
+          <Route path="/recruiter/edit-job/:id" element={<ProtectedRoute roles={["recruiter", "admin"]}><EditJob /></ProtectedRoute>} />
+          <Route path="/recruiter/job/:jobId/applications" element={<ProtectedRoute roles={["recruiter", "admin"]}><JobApplications /></ProtectedRoute>} />
 
           <Route path="/admin/dashboard" element={<ProtectedRoute Role="admin"><AdminDashboard /></ProtectedRoute>} />
           <Route path="/admin/users" element={<ProtectedRoute Role="admin"><AdminUsers /></ProtectedRoute>} />
+          <Route path="/admin/jobs" element={<ProtectedRoute Role="admin"><AdminJobs /></ProtectedRoute>} />
+          <Route path="/admin/edit-job/:id" element={<ProtectedRoute Role="admin"><EditJob /></ProtectedRoute>} />
+          <Route path="/admin/job/:jobId/applications" element={<ProtectedRoute Role="admin"><JobApplications /></ProtectedRoute>} />
           <Route path="/admin/applications" element={<ProtectedRoute Role="admin"><AdminApplications /></ProtectedRoute>} />
 
           <Route path="/unauthorized" element={<Unauthorized />} />

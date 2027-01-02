@@ -86,6 +86,12 @@ function Footer() {
                         Users
                       </Link>
                       <Link
+                        to="/admin/jobs"
+                        className="text-muted text-decoration-none"
+                      >
+                        Jobs
+                      </Link>
+                      <Link
                         to="/admin/applications"
                         className="text-muted text-decoration-none"
                       >
